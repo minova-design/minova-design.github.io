@@ -1,0 +1,31 @@
+# Runs every day at 01:07 (Vietnam time) and reads the public settings row a few times,
+# so the free Supabase project stays active. GitHub emails the owner if it fails.
+name: Supabase daily check
+on:
+  schedule:
+    - cron: '7 18 * * *'   # 18:07 UTC = 01:07 Asia/Ho_Chi_Minh
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read from the database
+        env:
+          URL: 'https://lriioohrgbvgoydtxuoi.supabase.co'
+          KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxyaWlvb2hyZ2J2Z295ZHR4dW9pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc5MTk1NjcsImV4cCI6MjExMzQ5NTU2N30.CaJoMbbWYHsECNuV-LY_7sLYkcO1JZv9Rt7Ae9cKI-g'   # public anon key, same as config.js
+        run: |
+          ok=0
+          for i in 1 2 3 4 5; do
+            for loai in caidat mau congtrinh; do
+              m=$(curl -s -m 30 -o /dev/null -w '%{http_code}' "$URL/rest/v1/ban_ghi?select=id,sua&loai=eq.$loai&order=sua.desc&limit=1" -H "apikey: $KEY" || true)
+              echo "$loai: $m"
+              if [ "$m" = 200 ]; then ok=$((ok+1)); fi
+            done
+            sleep 15
+          done
+          if [ "$ok" -eq 0 ]; then
+            echo "::error::Supabase did not answer. Open supabase.com and check whether the project is paused."
+            exit 1
+          fi
