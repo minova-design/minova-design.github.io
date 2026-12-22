@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chính sách quyền riêng tư – Nội thất Minova</title>
+<meta name="description" content="Chính sách quyền riêng tư của website Nội thất Minova: dữ liệu nào được dùng, dùng thế nào và cách liên hệ.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#C9500A;--ink:#26201C;--mute:#6F6863;--line:#E8E1DB;--bg:#F7F5F3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Be Vietnam Pro",system-ui,sans-serif}
+header{background:var(--navy);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header img{height:40px}header a{color:#fff;text-decoration:none;font-weight:800}
+main{background:#fff;border:1px solid var(--line);margin:20px auto 40px;padding:20px 22px;max-width:760px}
+h1{font-size:26px;line-height:1.3;margin:0 0 4px;color:var(--navy)}
+h2{font-size:18px;margin:26px 0 6px;color:var(--navy)}
+p,li{margin:6px 0}ul{padding-left:22px}
+.muted{color:var(--mute);font-size:14px}
+a{color:var(--navy)}
+@media(max-width:600px){main{margin:12px 10px 28px;padding:16px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo-white.png" alt="Logo Nội thất Minova"><a href="./">Nội thất Minova</a></div></header>
+<main>
+<h1>Chính sách quyền riêng tư</h1>
+<p class="muted">Áp dụng cho website <span class="site">này</span> và trang quản trị nội bộ. Cập nhật ngày 22/12/2026.</p>
+
+<h2>1. Chúng tôi là ai</h2>
+<p><b class="ten">Nội thất Minova</b> là đơn vị thiết kế và thi công nội thất tại Đà Nẵng. Website dùng để giới thiệu công trình thực tế và gửi báo giá cho khách hàng.</p>
+
+<h2>2. Dữ liệu chúng tôi thu thập</h2>
+<ul>
+<li><b>Khách xem website:</b> website không yêu cầu đăng ký, không thu thập họ tên, số điện thoại hay email của khách. Khi khách bấm gọi điện hoặc nhắn Zalo, việc liên lạc diễn ra trên ứng dụng điện thoại của khách, website không lưu lại nội dung.</li>
+<li><b>Khách mở link báo giá:</b> hệ thống ghi nhận thời điểm mở, thời gian xem và loại thiết bị (điện thoại hay máy tính) để chúng tôi biết khách đã xem báo giá. Không ghi nhận danh tính hay vị trí chính xác.</li>
+<li><b>Tên khách trong báo giá:</b> do chúng tôi nhập khi lập báo giá, chỉ hiển thị cho người có link báo giá đó.</li>
+</ul>
+
+<h2>3. Lưu trữ và bảo mật</h2>
+<p>Dữ liệu công trình, ảnh và báo giá được lưu trên dịch vụ Supabase và Netlify. Chỉ tài khoản quản trị được cấp quyền mới thêm, sửa hoặc xóa dữ liệu. Chúng tôi không bán hay cho thuê dữ liệu.</p>
+
+<h2>4. Cookie</h2>
+<p>Website không dùng cookie quảng cáo hay theo dõi. Trình duyệt chỉ lưu vài thông tin kỹ thuật cần thiết để trang hoạt động.</p>
+
+<h2>5. Yêu cầu xóa dữ liệu</h2>
+<p>Khách hàng có thể yêu cầu xóa báo giá hoặc thông tin liên quan bằng cách liên hệ theo thông tin bên dưới. Chúng tôi xử lý trong vòng 7 ngày làm việc.</p>
+
+<h2>6. Liên hệ</h2>
+<p><b class="ten">Nội thất Minova</b><br>
+<span class="dc">21 Phan Khoang, Phường An Khê, TP Đà Nẵng</span><br>
+<span class="ct"></span><br>
+Công ty Cổ phần Thiết kế và Thi công Nội thất Minova · MST 0402322014</p>
+</main>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+(async()=>{try{const site=location.host;if(site)document.querySelectorAll('.site').forEach(e=>e.textContent=site);
+ const D=await HN.load({khach:true}),S=D.settings||{},E=HN.esc,t=[];
+ if(S.ten)document.querySelectorAll('.ten').forEach(e=>e.textContent=S.ten);
+ if(S.diachi)document.querySelectorAll('.dc').forEach(e=>e.textContent=S.diachi);
+ if(S.phone)t.push(`Điện thoại / Zalo: <a href="tel:${E(S.phone)}">${E(S.phone)}</a>`);
+ if(S.email)t.push(`Email: <a href="mailto:${E(S.email)}">${E(S.email)}</a>`);
+ document.querySelector('.ct').innerHTML=t.join('<br>')}catch(e){}})();
+</script>
+</body>
+</html>
